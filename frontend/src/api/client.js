@@ -1,6 +1,9 @@
 import axios from 'axios'
 
-const http = axios.create({ baseURL: '/api', timeout: 90000 })
+// Single place to configure the backend URL: set VITE_API_URL (e.g. https://my-api.onrender.com).
+// If unset, falls back to '/api' which the Vite dev server proxies to localhost:8000.
+const API_ROOT = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const http = axios.create({ baseURL: `${API_ROOT}/api`, timeout: 90000 })
 
 // Normalise errors so the UI can show a useful message.
 export function errorInfo(e) {
